@@ -1,0 +1,133 @@
+/* static/css/cart.css */
+
+/* Importa variáveis e estilos base do index.css se necessário, ou define aqui */
+/* Para este exemplo, vamos assumir que as variáveis de :root e fontes são acessíveis ou redefinidas */
+
+body.cart-page {
+    background-color: var(--cor-fundo, #FDFEFE);
+}
+
+.cart-view-container {
+    background-color: #FFFFFF;
+    padding: 2rem;
+    border-radius: var(--borda-radius-padrao, 8px);
+    box-shadow: var(--sombra-padrao, 0 4px 12px rgba(0, 0, 0, 0.08));
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+.cart-view-container h2 {
+    font-family: var(--fonte-titulos, 'Montserrat', sans-serif);
+    color: var(--cor-secundaria, #34495E);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.list-group-item.cart-item {
+    background-color: #FFFFFF;
+    border: 1px solid #EAECEE;
+    border-radius: var(--borda-radius-padrao, 8px);
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.list-group-item.cart-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.cart-item .item-details h5 {
+    font-family: var(--fonte-titulos, 'Montserrat', sans-serif);
+    font-size: 1.15rem;
+    color: var(--cor-secundaria, #34495E);
+    margin-bottom: 0.4rem;
+}
+
+.cart-item .item-details p {
+    font-family: var(--fonte-corpo, 'Open Sans', sans-serif);
+    font-size: 0.95rem;
+    color: var(--cor-texto, #2C3E50);
+    margin-bottom: 0.2rem;
+}
+
+.cart-item .item-details .price {
+    font-weight: 600;
+    color: var(--cor-primaria, #E74C3C);
+}
+
+.cart-item .img-thumbnail {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: var(--borda-radius-padrao, 8px);
+    border: 1px solid #EAECEE;
+}
+
+.cart-item .btn-group .btn {
+    margin-left: 0.3rem;
+    margin-right: 0.3rem;
+}
+
+.cart-total-section {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #EAECEE;
+    text-align: right;
+}
+
+.cart-total-section h4 {
+    font-family: var(--fonte-titulos, 'Montserrat', sans-serif);
+    font-size: 1.5rem;
+    color: var(--cor-secundaria, #34495E);
+    margin-bottom: 1rem;
+}
+
+.cart-total-section .btn-success {
+    font-size: 1.1rem;
+    padding: 0.75rem 1.5rem;
+}
+
+.empty-cart-message {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.empty-cart-message .alert-info {
+    font-size: 1.1rem;
+}
+
+.empty-cart-message .btn-primary {
+    background-color: var(--cor-primaria, #E74C3C);
+    border-color: var(--cor-primaria, #E74C3C);
+    font-size: 1rem;
+}
+
+.empty-cart-message .btn-primary:hover {
+    background-color: #C0392B;
+    border-color: #C0392B;
+}
+
+/* Responsividade para o carrinho */
+@media (max-width: 768px) {
+    .cart-item .d-flex {
+        flex-direction: column;
+        align-items: flex-start !important; /* Override bootstrap */
+    }
+    .cart-item .img-thumbnail {
+        margin-bottom: 1rem;
+    }
+    .cart-item .btn-group {
+        margin-top: 1rem;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+    }
+    .cart-item .btn-group .btn {
+        flex-grow: 1;
+        margin: 0 0.2rem;
+    }
+}
+

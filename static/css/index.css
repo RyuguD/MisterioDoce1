@@ -1,0 +1,341 @@
+/* static/css/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap');
+
+:root {
+    --cor-fundo: #FDFEFE; /* Um branco levemente azulado/acinzentado, mais suave */
+    --cor-primaria: #E74C3C; /* Um vermelho/coral mais vibrante e moderno */
+    --cor-secundaria: #34495E; /* Um azul escuro/grafite para texto e elementos de contraste */
+    --cor-destaque-sutil: #FADBD8; /* Um rosa/salmão bem claro para fundos de seção ou hover sutil */
+    --cor-texto: #2C3E50; /* Um cinza escuro para texto principal */
+    --cor-texto-claro: #ECF0F1; /* Para texto sobre fundos escuros */
+    --fonte-titulos: 'Montserrat', sans-serif;
+    --fonte-corpo: 'Open Sans', sans-serif;
+    --sombra-padrao: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --borda-radius-padrao: 8px;
+}
+
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: var(--fonte-corpo);
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 20px 15px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px; /* Mantém uma largura máxima para melhor leitura */
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 15px;
+    padding-right: 15px;
+}
+
+/* Cabeçalho */
+header.bg-dark {
+    background-color: var(--cor-secundaria) !important; /* Força a cor secundária */
+    color: var(--cor-texto-claro);
+    padding-top: 1.5rem;
+    padding-bottom: 0.5rem; /* Reduzido para acomodar melhor a navbar */
+    box-shadow: var(--sombra-padrao);
+}
+
+header .titulo-principal {
+    font-family: var(--fonte-titulos);
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: var(--cor-texto-claro);
+    margin-bottom: 0.25rem;
+}
+
+header #subtitle {
+    font-family: var(--fonte-corpo);
+    font-size: 1.1rem;
+    color: var(--cor-destaque-sutil);
+    margin-bottom: 1rem;
+}
+
+header .navbar {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+header .navbar-brand {
+    font-family: var(--fonte-titulos);
+    font-weight: 700;
+    color: var(--cor-texto-claro) !important;
+}
+
+header .nav-link {
+    font-family: var(--fonte-corpo);
+    color: var(--cor-texto-claro) !important;
+    transition: color 0.3s ease;
+}
+
+header .nav-link:hover, header .nav-link.active {
+    color: var(--cor-primaria) !important;
+}
+
+/* Alertas Flash */
+.alert {
+    font-family: var(--fonte-corpo);
+    border-radius: var(--borda-radius-padrao);
+    box-shadow: var(--sombra-padrao);
+    margin-top: 1.5rem;
+}
+
+.alert-success {
+    background-color: #D4EFDF;
+    color: #145A32;
+    border-color: #A9DFBF;
+}
+
+.alert-danger {
+    background-color: #FADBD8;
+    color: #922B21;
+    border-color: #F5B7B1;
+}
+
+.alert-warning {
+    background-color: #FCF3CF;
+    color: #7D6608;
+    border-color: #F7DC6F;
+}
+
+.alert-info {
+    background-color: #D6EAF8;
+    color: #1A5276;
+    border-color: #AED6F1;
+}
+
+/* Rodapé */
+footer.bg-dark {
+    background-color: var(--cor-secundaria) !important;
+    color: var(--cor-texto-claro);
+    padding: 1.5rem 0;
+    margin-top: auto; /* Garante que o rodapé fique no final */
+}
+
+footer p {
+    font-family: var(--fonte-corpo);
+    margin-bottom: 0;
+}
+
+/* Estilos para Cards de Produto - Vitrine */
+.produtos-container .card {
+    border: 1px solid #EAECEE;
+    border-radius: var(--borda-radius-padrao);
+    box-shadow: var(--sombra-padrao);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #FFFFFF;
+}
+
+.produtos-container .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.produtos-container .card-img-top {
+    border-top-left-radius: var(--borda-radius-padrao);
+    border-top-right-radius: var(--borda-radius-padrao);
+    height: 220px; /* Altura aumentada para melhor visualização */
+    object-fit: cover;
+}
+
+.produtos-container .card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.produtos-container .card-title {
+    font-family: var(--fonte-titulos);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--cor-secundaria);
+    margin-bottom: 0.5rem;
+}
+
+.produtos-container .card-text {
+    font-family: var(--fonte-corpo);
+    font-size: 1.1rem; /* Tamanho aumentado */
+    color: var(--cor-primaria);
+    font-weight: 600; /* Destaque no preço */
+    margin-bottom: 1rem;
+}
+
+.produtos-container .btn-primary {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    font-family: var(--fonte-titulos);
+    font-weight: 700;
+    padding: 0.6rem 1rem;
+    border-radius: var(--borda-radius-padrao);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.produtos-container .btn-primary:hover {
+    background-color: #C0392B; /* Tom mais escuro do primário */
+    border-color: #C0392B;
+}
+
+/* Botões gerais */
+.btn {
+    font-family: var(--fonte-titulos);
+    font-weight: 700;
+    border-radius: var(--borda-radius-padrao);
+    padding: 0.5rem 1.25rem;
+    transition: all 0.3s ease;
+}
+
+.btn-success {
+    background-color: #2ECC71;
+    border-color: #2ECC71;
+    color: var(--cor-texto-claro);
+}
+.btn-success:hover {
+    background-color: #27AE60;
+    border-color: #27AE60;
+}
+
+.btn-warning {
+    background-color: #F39C12;
+    border-color: #F39C12;
+    color: var(--cor-texto-claro);
+}
+.btn-warning:hover {
+    background-color: #D68910;
+    border-color: #D68910;
+}
+
+.btn-danger {
+    background-color: var(--cor-primaria);
+    border-color: var(--cor-primaria);
+    color: var(--cor-texto-claro);
+}
+.btn-danger:hover {
+    background-color: #C0392B;
+    border-color: #C0392B;
+}
+
+.btn-info {
+    background-color: #3498DB;
+    border-color: #3498DB;
+    color: var(--cor-texto-claro);
+}
+.btn-info:hover {
+    background-color: #2980B9;
+    border-color: #2980B9;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    header .titulo-principal {
+        font-size: 2.2rem;
+    }
+    header #subtitle {
+        font-size: 1rem;
+    }
+    .produtos-container .card-title {
+        font-size: 1.1rem;
+    }
+    .produtos-container .card-text {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    header .titulo-principal {
+        font-size: 1.8rem;
+    }
+    .main-content {
+        padding: 10px 5px;
+    }
+    .produtos-container .row-cols-1 > * {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+/* Estilos específicos para Admin, Carrinho, Pagamento serão em seus respectivos arquivos ou aqui se forem globais */
+
+/* Admin View Table */
+.table {
+    background-color: #FFFFFF;
+    box-shadow: var(--sombra-padrao);
+}
+
+.table thead.table-dark th {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto-claro);
+    font-family: var(--fonte-titulos);
+}
+
+.table td, .table th {
+    vertical-align: middle;
+}
+
+.produto-imagem {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: var(--borda-radius-padrao);
+}
+
+/* Formulários */
+form {
+    background-color: #FFFFFF;
+    padding: 1.5rem;
+    border-radius: var(--borda-radius-padrao);
+    box-shadow: var(--sombra-padrao);
+    margin-bottom: 2rem;
+}
+
+.form-label {
+    font-family: var(--fonte-titulos);
+    font-weight: 600;
+    color: var(--cor-secundaria);
+    margin-bottom: 0.5rem;
+}
+
+.form-control {
+    border-radius: var(--borda-radius-padrao);
+    border: 1px solid #D5D8DC;
+    padding: 0.6rem 1rem;
+    font-family: var(--fonte-corpo);
+}
+
+.form-control:focus {
+    border-color: var(--cor-primaria);
+    box-shadow: 0 0 0 0.2rem rgba(231, 76, 60, 0.25);
+}
+
+/* Modals */
+.modal-content {
+    border-radius: var(--borda-radius-padrao);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+}
+
+.modal-header {
+    background-color: var(--cor-secundaria);
+    color: var(--cor-texto-claro);
+    font-family: var(--fonte-titulos);
+    border-top-left-radius: var(--borda-radius-padrao);
+    border-top-right-radius: var(--borda-radius-padrao);
+}
+
+.modal-header .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+

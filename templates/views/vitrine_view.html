@@ -1,0 +1,32 @@
+{# /home/ubuntu/MisterioDoce/MisterioDoce/templates/views/vitrine_view.html #}
+<div class="produtos-container my-5">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4"> <!-- Responsive columns -->
+        {% for item in itens %}
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                {% if item.imagem_produto %}
+                    {# Ensure the path is relative to static. If UPLOAD_FOLDER is part of the path in DB, it's fine. #}
+                    {# If not, and it's just the filename, it should be 'uploads/' + item.imagem_produto #}
+                    <img src="{{ url_for("static", filename=item.imagem_produto) }}" class="card-img-top" alt="{{ item.nome_produto }}" style="height: 200px; object-fit: cover;">
+                {% else %}
+                    <img src="{{ url_for("static", filename="uploads/default_image.png") }}" class="card-img-top" alt="Imagem padrão" style="height: 200px; object-fit: cover;">
+                {% endif %}
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">{{ item.nome_produto }}</h5>
+                    <p class="card-text">R$ {{ "{:.2f}".format(item.valor) }}</p>
+                    <form method="POST" action="{{ url_for("cart.adicionar_ao_carrinho") }}" class="mt-auto">
+                        <input type="hidden" name="item_id" value="{{ item.idprodutos }}">
+                        <input type="hidden" name="nome_produto" value="{{ item.nome_produto }}">
+                        <input type="hidden" name="valor" value="{{ item.valor }}">
+                        <button type="submit" class="btn btn-primary w-100">Adicionar ao Carrinho</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12">
+            <p class="text-center">Nenhum produto disponível no momento.</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>

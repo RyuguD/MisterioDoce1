@@ -1,0 +1,11 @@
+{# /home/ubuntu/MisterioDoce/MisterioDoce/templates/views/compraerrada_view.html #}
+<div class="container mt-5 text-center">
+    <div class="alert alert-danger" role="alert">
+        <h4 class="alert-heading">Erro no Processamento da Compra!</h4>
+        <p>Houve um problema ao processar sua compra. Por favor, tente novamente mais tarde ou entre em contato conosco.</p>
+        <hr>
+        <p class="mb-0">Se o problema persistir, anote os detalhes e nos informe.</p>
+    </div>
+    <a href="{{ url_for("public.pagamento") }}" class="btn btn-warning mt-3">Tentar Novamente o Pagamento</a>
+    <a href="{{ url_for("public.index") }}" class="btn btn-primary mt-3 ms-2">Voltar à Vitrine</a>
+</div>

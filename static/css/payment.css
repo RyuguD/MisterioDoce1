@@ -1,0 +1,112 @@
+/* static/css/payment.css */
+
+/* Assumindo que as variáveis de :root e fontes de index.css são acessíveis ou redefinidas */
+
+body.payment-page {
+    background-color: var(--cor-fundo, #FDFEFE);
+}
+
+.payment-view-container {
+    background-color: #FFFFFF;
+    padding: 2rem;
+    border-radius: var(--borda-radius-padrao, 8px);
+    box-shadow: var(--sombra-padrao, 0 4px 12px rgba(0, 0, 0, 0.08));
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+    max-width: 700px; /* Limita a largura para formulários de pagamento */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.payment-view-container h2, .payment-view-container h4, .payment-view-container h5 {
+    font-family: var(--fonte-titulos, 'Montserrat', sans-serif);
+    color: var(--cor-secundaria, #34495E);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.payment-view-container .qr-code-section {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.payment-view-container .qr-code-section img {
+    max-width: 220px; /* Tamanho ajustado para QR code */
+    border: 1px solid #EAECEE;
+    border-radius: var(--borda-radius-padrao, 8px);
+    padding: 10px; /* Espaçamento interno para o QR code */
+    background-color: #FFFFFF; /* Fundo branco para o QR code */
+}
+
+.payment-view-container .pix-key-info {
+    font-family: var(--fonte-corpo, 'Open Sans', sans-serif);
+    font-size: 1rem;
+    color: var(--cor-texto, #2C3E50);
+    margin-top: 0.5rem;
+}
+
+.payment-view-container .pix-key-info strong {
+    color: var(--cor-primaria, #E74C3C);
+}
+
+.payment-view-container form {
+    margin-top: 2rem;
+    background-color: transparent; /* Remove o fundo duplicado do form, já que o container tem */
+    box-shadow: none; /* Remove a sombra duplicada */
+    padding: 0; /* Remove o padding duplicado */
+}
+
+.payment-view-container .form-label {
+    font-family: var(--fonte-titulos, 'Montserrat', sans-serif);
+    font-weight: 600;
+    color: var(--cor-secundaria, #2C3E50);
+}
+
+.payment-view-container .form-control {
+    font-family: var(--fonte-corpo, 'Open Sans', sans-serif);
+    border-radius: var(--borda-radius-padrao, 8px);
+    border: 1px solid #D5D8DC;
+}
+
+.payment-view-container .form-control:focus {
+    border-color: var(--cor-primaria, #E74C3C);
+    box-shadow: 0 0 0 0.2rem rgba(231, 76, 60, 0.25);
+}
+
+.payment-view-container .btn-primary {
+    background-color: var(--cor-primaria, #E74C3C);
+    border-color: var(--cor-primaria, #E74C3C);
+    font-size: 1.1rem;
+    padding: 0.75rem 1.5rem;
+    width: 100%; /* Botão ocupa largura total */
+    margin-top: 1rem;
+}
+
+.payment-view-container .btn-primary:hover {
+    background-color: #C0392B;
+    border-color: #C0392B;
+}
+
+/* Estilos para as páginas de confirmação de compra */
+.confirmation-page-container {
+    text-align: center;
+    padding: 3rem 1rem;
+}
+
+.confirmation-page-container .alert {
+    font-size: 1.1rem;
+    padding: 1.5rem;
+}
+
+.confirmation-page-container .alert-heading {
+    font-family: var(--fonte-titulos, 'Montserrat', sans-serif);
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+.confirmation-page-container .btn {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+}
+

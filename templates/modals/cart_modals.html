@@ -1,0 +1,27 @@
+{# /home/ubuntu/MisterioDoce/MisterioDoce/templates/modals/cart_modals.html #}
+{% if carrinho %}
+    {% for item in carrinho %}
+    <!-- Modal de Confirmação para Remover Item -->
+    <div class="modal fade" id="confirmRemoveModal_{{ item.idprodutos }}" tabindex="-1" 
+         aria-labelledby="confirmRemoveModalLabel_{{ item.idprodutos }}" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="confirmRemoveModalLabel_{{ item.idprodutos }}">Confirmar Remoção</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+                </div>
+                <div class="modal-body">
+                    Tem certeza de que deseja remover o produto "{{ item.nome_produto }}" do seu carrinho?
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <form method="POST" action="{{ url_for("cart.remover_item") }}" class="d-inline">
+                        <input type="hidden" name="item_id" value="{{ item.idprodutos }}">
+                        <button type="submit" class="btn btn-danger">Remover</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+{% endif %}

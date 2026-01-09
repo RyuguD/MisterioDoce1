@@ -1,0 +1,67 @@
+{# /home/ubuntu/MisterioDoce/MisterioDoce/templates/views/admin_view.html #}
+<div>
+    <!-- Formulário para adicionar um novo produto -->
+    <h2 class="mb-4">Gerenciamento de Produtos</h2>
+    <form method="POST" action="{{ url_for("admin.add_item") }}" enctype="multipart/form-data" class="mb-5 p-4 border rounded bg-white shadow-sm">
+        <div class="mb-3">
+            <label for="nome_produto" class="form-label">Nome do Produto</label>
+            <input type="text" id="nome_produto" name="nome_produto" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="valor" class="form-label">Valor</label>
+            <input type="number" step="0.01" id="valor" name="valor" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label for="imagem_produto" class="form-label">Imagem do Produto</label>
+            <input type="file" id="imagem_produto" name="imagem_produto" class="form-control" accept="image/*">
+        </div>
+        <button type="submit" class="btn btn-primary">Adicionar Produto</button>
+    </form>
+
+    <!-- Tabela de Produtos -->
+    <h3 class="mb-3">Produtos Cadastrados</h3>
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Valor</th>
+                    <th>Imagem</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for produto in produtos %}
+                <tr>
+                    <td>{{ produto.idprodutos }}</td>
+                    <td>{{ produto.nome_produto }}</td>
+                    <td>R$ {{ "{:.2f}".format(produto.valor) }}</td>
+                    <td>
+                        {% if produto.imagem_produto %}
+                            <img src="{{ url_for("static", filename=produto.imagem_produto) }}" alt="Imagem do Produto" class="produto-imagem img-thumbnail">
+                        {% else %}
+                            <span class="text-muted">Nenhuma imagem</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <button type="button" class="btn btn-warning btn-sm mb-1" data-bs-toggle="modal"
+                            data-bs-target="#updateModal" data-id="{{ produto.idprodutos }}"
+                            data-nome="{{ produto.nome_produto }}" data-valor="{{ produto.valor }}">
+                            <i class="fas fa-edit"></i> Atualizar
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm mb-1" data-bs-toggle="modal"
+                            data-bs-target="#deleteModal" data-id="{{ produto.idprodutos }}">
+                            <i class="fas fa-trash"></i> Deletar
+                        </button>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center">Nenhum produto encontrado.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

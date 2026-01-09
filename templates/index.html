@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Misterio Doce - {{ current_view_title|default("Bem-vindo") }}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for("static", filename="css/index.css") }}">
+    <link rel="stylesheet" href="{{ url_for("static", filename="css/admin.css") }}">
+    <link rel="stylesheet" href="{{ url_for("static", filename="css/cart.css") }}">
+    <link rel="stylesheet" href="{{ url_for("static", filename="css/payment.css") }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        /* Estilos inline mínimos, preferir arquivos CSS externos */
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding-top: 120px; /* Ajuste para header fixo */
+        }
+        header.fixed-top {
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .main-content {
+            flex-grow: 1;
+        }
+        .nav-link .badge {
+            font-size: 0.7em;
+            padding: 0.3em 0.5em;
+            position: relative;
+            top: -10px;
+            left: -5px;
+        }
+        /* Toast notification styles */
+        .toast-container {
+            position: fixed;
+            top: 80px; /* Abaixo do header fixo */
+            right: 20px;
+            z-index: 1090; /* Acima de outros elementos, mas abaixo de modais de alta prioridade se houver */
+        }
+    </style>
+</head>
+<body class="{{ current_view + 
+"-page" if current_view else "default-page" }} bg-light">
+    <!-- Cabeçalho Unificado Fixo -->
+    <header class="bg-dark text-white text-center py-3 fixed-top">
+        <h1 class="titulo-principal">Misterio Doce</h1>
+        <p id="subtitle">Seu subtítulo dinâmico aqui</p>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="{{ url_for("public.index") }}">Vitrine</a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for("cart.ver_carrinho") }}">
+                                Carrinho <i class="fas fa-shopping-cart"></i>
+                                <span class="badge bg-danger rounded-pill" id="cart-item-count">{{ session.get("carrinho", [])|length if session.get("carrinho") else 0 }}</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ url_for("admin.admin") }}">Admin</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Container para Toasts/Notificações Dinâmicas -->
+    <div aria-live="polite" aria-atomic="true" class="position-relative">
+        <div id="toastPlacement" class="toast-container"></div>
+    </div>
+
+    <!-- Mensagens Flash Unificadas (Bootstrap Toasts podem ser uma alternativa melhor para interatividade) -->
+    <div class="container" id="flash-messages-container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category if category != "message" else "info" }} alert-dismissible fade show mt-3" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Conteúdo Principal Dinâmico -->
+    <main class="container main-content my-4">
+        {% if current_view == "vitrine" %}
+            {% include "views/vitrine_view.html" %}
+        {% elif current_view == "admin" %}
+            <div class="admin-view">
+                {% include "views/admin_view.html" %}
+            </div>
+        {% elif current_view == "carrinho" %}
+            <div class="cart-view-container">
+                 {% include "views/carrinho_view.html" %}
+            </div>
+        {% elif current_view == "pagamento" %}
+            <div class="payment-view-container">
+                {% include "views/pagamento_view.html" %}
+            </div>
+        {% elif current_view == "compracerta" %}
+            <div class="confirmation-page-container">
+                {% include "views/compracerta_view.html" %}
+            </div>
+        {% elif current_view == "compraerrada" %}
+            <div class="confirmation-page-container">
+                {% include "views/compraerrada_view.html" %}
+            </div>
+        {% else %}
+            <p class="text-center">Página não encontrada ou visão não especificada.</p>
+        {% endif %}
+    </main>
+
+    <!-- Rodapé Unificado -->
+    <footer class="bg-dark text-white text-center py-3 mt-auto">
+        <p>© 2024 - Misterio Doce</p>
+    </footer>
+
+    <!-- Modais -->
+    {% if current_view == "admin" %}
+        {% include "modals/admin_modals.html" %}
+    {% endif %}
+    {% if current_view == "carrinho" %}
+        {% include "modals/cart_modals.html" %}
+    {% endif %}
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Função para exibir Toasts Dinâmicos
+        function showToast(message, category = "info") {
+            const toastPlacement = document.getElementById("toastPlacement");
+            const toastId = "toast-" + Math.random().toString(36).substr(2, 9);
+            let toastClass = "text-bg-info"; // Default Bootstrap class
+            if (category === "success") toastClass = "text-bg-success";
+            else if (category === "danger" || category === "error") toastClass = "text-bg-danger";
+            else if (category === "warning") toastClass = "text-bg-warning";
+
+            const toastHTML = `
+                <div id="${toastId}" class="toast align-items-center ${toastClass} border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                        <div class="toast-body">
+                            ${message}
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                    </div>
+                </div>
+            `;
+            toastPlacement.insertAdjacentHTML("beforeend", toastHTML);
+            const toastElement = document.getElementById(toastId);
+            const toast = new bootstrap.Toast(toastElement, { delay: 5000 });
+            toast.show();
+            toastElement.addEventListener("hidden.bs.toast", () => toastElement.remove());
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            // Atualizar subtítulo dinamicamente
+            const viewTitles = {
+                "vitrine": "Doces artesanais feitos com carinho!",
+                "admin": "Gerenciamento da Loja",
+                "carrinho": "Seu Carrinho de Compras",
+                "pagamento": "Finalizar Pedido",
+                "compracerta": "Pedido Confirmado!",
+                "compraerrada": "Ops! Algo deu errado"
+            };
+            const currentView = "{{ current_view|default("vitrine") }}";
+            const subtitleElement = document.getElementById("subtitle");
+            if (subtitleElement && viewTitles[currentView]) {
+                subtitleElement.textContent = viewTitles[currentView];
+            }
+
+            // Scripts para Modais Admin (se aplicável)
+            {% if current_view == "admin" %}
+                const updateModalEl = document.getElementById("updateModal");
+                if (updateModalEl) {
+                    updateModalEl.addEventListener("show.bs.modal", function (event) {
+                        const button = event.relatedTarget;
+                        const itemId = button.getAttribute("data-id");
+                        const nome = button.getAttribute("data-nome");
+                        const valor = button.getAttribute("data-valor");
+                        updateModalEl.querySelector("#updateItemId").value = itemId;
+                        updateModalEl.querySelector("#updateNome").value = nome;
+                        updateModalEl.querySelector("#updateValor").value = valor;
+                    });
+                }
+
+                const deleteModalEl = document.getElementById("deleteModal");
+                if (deleteModalEl) {
+                    deleteModalEl.addEventListener("show.bs.modal", function (event) {
+                        const button = event.relatedTarget;
+                        const itemId = button.getAttribute("data-id");
+                        deleteModalEl.querySelector("#deleteItemId").value = itemId;
+                    });
+                }
+            {% endif %}
+
+            // Intercepta formulários de "Adicionar ao Carrinho" para feedback dinâmico
+            document.querySelectorAll("form[action=\"{{ url_for("cart.adicionar_ao_carrinho") }}\"]").forEach(form => {
+                form.addEventListener("submit", async function(event) {
+                    event.preventDefault();
+                    const formData = new FormData(form);
+                    const productName = formData.get("nome_produto") || "Produto";
+                    
+                    try {
+                        const response = await fetch(form.action, {
+                            method: "POST",
+                            body: formData,
+                            headers: {
+                                // Flask-WTF CSRF token might be needed if forms are protected
+                                // "X-CSRFToken": ""
+
+
+                            }
+                        });
+                        
+                        // Se a resposta for um redirect (status 200 e o backend faz redirect com flash)
+                        // ou se for um JSON (precisaria de ajuste no backend)
+                        if (response.ok) {
+                             // Tenta pegar a mensagem flash do HTML se houver redirect
+                            const tempDiv = document.createElement("div");
+                            // Esta parte é complexa sem que o backend retorne JSON.
+                            // Por ora, vamos assumir que o flash message tradicional ainda funciona com o redirect.
+                            // Para uma atualização de contador de carrinho puramente AJAX, o backend precisaria retornar o novo total.
+
+                            // Simulação de atualização do contador do carrinho (idealmente viria do backend)
+                            const cartCountElement = document.getElementById("cart-item-count");
+                            let currentCount = parseInt(cartCountElement.textContent || "0");
+                            cartCountElement.textContent = currentCount + 1; 
+                            
+                            showToast(`${productName} adicionado ao carrinho!`, "success");
+                            
+                            // Se o backend redireciona, o flash message padrão do Flask deve aparecer.
+                            // Para evitar duplicidade, poderíamos remover o flash message container após o toast.
+                            // Ou, melhor ainda, o backend para essa rota AJAX não deveria redirecionar, mas retornar JSON.
+                            // Por enquanto, vamos deixar o redirect acontecer para que o flash message do Flask funcione.
+                            // Para uma experiência totalmente AJAX, a rota /adicionar_ao_carrinho precisaria ser modificada.
+                            setTimeout(() => form.submit(), 100); // Submete o form normalmente após o toast para o redirect e flash do Flask
+
+                        } else {
+                            showToast(`Erro ao adicionar ${productName}. Tente novamente.`, "danger");
+                        }
+                    } catch (error) {
+                        console.error("Erro ao adicionar ao carrinho:", error);
+                        showToast(`Erro de conexão ao adicionar ${productName}.`, "danger");
+                    }
+                });
+            });
+
+            // Intercepta formulários de Admin para feedback dinâmico (Add, Update, Delete)
+            {% if current_view == "admin" %}
+                const adminForms = [
+                    { selector: "form[action=\"{{ url_for("admin.add_item") }}\"]", successMessage: "Produto adicionado com sucesso!" },
+                    { selector: "form[action=\"{{ url_for("admin.update_item") }}\"]", successMessage: "Produto atualizado com sucesso!" },
+                    { selector: "form[action=\"{{ url_for("admin.delete_item") }}\"]", successMessage: "Produto deletado com sucesso!" }
+                ];
+
+                adminForms.forEach(adminFormConfig => {
+                    const formElement = document.querySelector(adminFormConfig.selector);
+                    if (formElement) {
+                        formElement.addEventListener("submit", async function(event) {
+                            event.preventDefault();
+                            const formData = new FormData(formElement);
+                            let success = false;
+                            try {
+                                const response = await fetch(formElement.action, {
+                                    method: "POST",
+                                    body: formData
+                                });
+                                if (response.ok) {
+                                    // Se o backend redireciona, a página será recarregada com a mensagem flash.
+                                    // Para uma atualização da tabela de produtos sem recarregar a página (SPA-like),
+                                    // o backend precisaria retornar os dados atualizados em JSON.
+                                    showToast(adminFormConfig.successMessage, "success");
+                                    success = true;
+                                    // Recarrega a página para ver as mudanças e a mensagem flash do Flask
+                                    // Idealmente, para UX, a tabela seria atualizada via JS.
+                                    setTimeout(() => window.location.reload(), 1500);
+                                } else {
+                                    const errorData = await response.json().catch(() => null);
+                                    showToast(errorData?.error || "Erro ao processar a solicitação.", "danger");
+                                }
+                            } catch (error) {
+                                console.error("Erro no formulário admin:", error);
+                                showToast("Erro de conexão.", "danger");
+                            }
+                        });
+                    }
+                });
+            {% endif %}
+
+            // Limpar mensagens flash tradicionais após um tempo, se toasts forem usados
+            setTimeout(() => {
+                const flashContainer = document.getElementById("flash-messages-container");
+                if (flashContainer) {
+                    // flashContainer.innerHTML = ""; // Ou adicionar animação de fade out
+                }
+            }, 7000); // Limpa após 7 segundos
+
+        });
+    </script>
+</body>
+</html>
+

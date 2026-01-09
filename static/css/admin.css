@@ -1,0 +1,111 @@
+/* static/css/admin.css */
+
+/* Importa variáveis e estilos base do index.css se necessário, ou define aqui */
+/* Para este exemplo, vamos assumir que as variáveis de :root e fontes são acessíveis ou redefinidas */
+
+body.admin-page {
+    background-color: var(--cor-fundo, #FDFEFE); /* Fallback se variável não definida */
+}
+
+/* Tabela de Produtos na Área Admin */
+.admin-view .table {
+    margin-top: 2rem;
+    border: 1px solid #EAECEE;
+}
+
+.admin-view .table thead.table-dark th {
+    font-family: var(--fonte-titulos, 'Montserrat', sans-serif);
+    background-color: var(--cor-secundaria, #34495E);
+    color: var(--cor-texto-claro, #ECF0F1);
+    border-color: var(--cor-secundaria, #34495E);
+}
+
+.admin-view .table tbody tr:hover {
+    background-color: var(--cor-destaque-sutil, #FADBD8);
+}
+
+.admin-view .table td, .admin-view .table th {
+    text-align: left; /* Alinhamento mais comum para tabelas de dados */
+    padding: 0.9rem;
+}
+
+.admin-view .table th:first-child, .admin-view .table td:first-child {
+    text-align: center; /* ID pode ser centralizado */
+}
+.admin-view .table th:last-child, .admin-view .table td:last-child {
+    text-align: center; /* Ações centralizadas */
+}
+
+.admin-view .produto-imagem {
+    width: 60px;
+    height: 60px;
+    border-radius: var(--borda-radius-padrao, 8px);
+    object-fit: cover;
+    border: 1px solid #EAECEE;
+}
+
+.admin-view .btn-sm {
+    padding: 0.35rem 0.7rem;
+    font-size: 0.85rem;
+    margin: 0.2rem;
+}
+
+/* Formulário de Adicionar/Atualizar Produto */
+.admin-view form {
+    background-color: #FFFFFF;
+    padding: 2rem;
+    border-radius: var(--borda-radius-padrao, 8px);
+    box-shadow: var(--sombra-padrao, 0 4px 12px rgba(0, 0, 0, 0.08));
+    margin-bottom: 2.5rem;
+}
+
+.admin-view h2, .admin-view h3 {
+    font-family: var(--fonte-titulos, 'Montserrat', sans-serif);
+    color: var(--cor-secundaria, #34495E);
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+}
+
+/* Modals no Admin */
+.modal-header {
+    border-bottom: none; /* Design mais limpo */
+}
+
+.modal-title {
+    font-family: var(--fonte-titulos, 'Montserrat', sans-serif);
+    font-weight: 700;
+}
+
+/* Ajustes gerais para consistência */
+.admin-view .form-label {
+    font-family: var(--fonte-titulos, 'Montserrat', sans-serif);
+    font-weight: 600;
+    color: var(--cor-secundaria, #2C3E50);
+}
+
+.admin-view .form-control {
+    font-family: var(--fonte-corpo, 'Open Sans', sans-serif);
+    border-radius: var(--borda-radius-padrao, 8px);
+    border: 1px solid #D5D8DC;
+}
+
+.admin-view .form-control:focus {
+    border-color: var(--cor-primaria, #E74C3C);
+    box-shadow: 0 0 0 0.2rem rgba(231, 76, 60, 0.25); /* Usando a cor primária para o foco */
+}
+
+.admin-view .btn-primary {
+    background-color: var(--cor-primaria, #E74C3C);
+    border-color: var(--cor-primaria, #E74C3C);
+}
+
+.admin-view .btn-primary:hover {
+    background-color: #C0392B; /* Tom mais escuro do primário */
+    border-color: #C0392B;
+}
+
+/* Adicionar um pouco de espaço acima do footer se a página for curta */
+.admin-view {
+    padding-bottom: 3rem; /* Garante espaço antes do footer */
+}
+
